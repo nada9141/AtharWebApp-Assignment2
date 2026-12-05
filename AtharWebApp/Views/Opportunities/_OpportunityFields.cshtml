@@ -1,0 +1,39 @@
+@model AtharWebApp.Models.Opportunity
+@{
+    string[] cities = { "Jeddah", "Makkah", "Riyadh", "Remote", "Other" };
+}
+<div asp-validation-summary="ModelOnly" class="field-error"></div>
+
+<p><label asp-for="Title"></label><br>
+<input asp-for="Title" size="40" onfocus="focusField(this)" onblur="blurField(this)"><br>
+<span asp-validation-for="Title" class="field-error"></span></p>
+
+<p><label asp-for="Organization"></label><br>
+<input asp-for="Organization" size="40" onfocus="focusField(this)" onblur="blurField(this)"><br>
+<span asp-validation-for="Organization" class="field-error"></span></p>
+
+<p><label asp-for="City"></label><br>
+<select asp-for="City">
+    <option value="">-- Choose --</option>
+    @foreach (var city in cities)
+    {
+        <option value="@city">@city</option>
+    }
+</select><br>
+<span asp-validation-for="City" class="field-error"></span></p>
+
+<p><label asp-for="Date"></label><br>
+<input asp-for="Date"><br>
+<span asp-validation-for="Date" class="field-error"></span></p>
+
+<p><label asp-for="Hours"></label><br>
+<input asp-for="Hours" min="1" max="24"><br>
+<span asp-validation-for="Hours" class="field-error"></span></p>
+
+<p><label asp-for="Seats"></label><br>
+<input asp-for="Seats" min="0" max="500"><br>
+<span asp-validation-for="Seats" class="field-error"></span></p>
+
+<p><label asp-for="Description"></label><br>
+<textarea asp-for="Description" rows="3" cols="45"></textarea><br>
+<span asp-validation-for="Description" class="field-error"></span></p>

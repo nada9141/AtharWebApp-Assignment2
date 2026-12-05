@@ -1,0 +1,171 @@
+@model IEnumerable<AtharWebApp.Models.Opportunity>
+@{
+    ViewData["Title"] = "Home";
+    ViewData["BodyOnLoad"] = "start()";
+
+    bool signedIn = Context.Session.GetInt32("VolunteerId") != null;
+    List<int> myIds = ViewBag.MyOpportunityIds as List<int> ?? new List<int>();
+    bool isDark = Context.Request.Cookies["Theme"] == "dark";
+}
+
+@section Head {
+    <style>
+        /* Internal CSS: rules used only on the home page */
+        .three-columns { column-count: 3; column-gap: 30px; column-rule: 1px solid #3bb3a3; }
+        .stat { font-size: 250%; font-weight: bold; color: #0b6b62; }
+    </style>
+    <script>
+        // Embedded script: font size option (used only on the home page)
+        var fontSize = 100;
+
+        function changeFont(step) {
+            fontSize += step;
+            if (fontSize > 130) { fontSize = 130; }
+            if (fontSize < 80) { fontSize = 80; }
+            document.getElementById("top").style.fontSize = fontSize + "%";
+        }
+    </script>
+}
+
+<p id="welcome" class="card" onmouseover="highlight(this)" onmouseout="unhighlight(this)"></p>
+
+@if (ViewBag.LastVisit != null)
+{
+    <p class="card visit-note">Welcome back! This is your visit number <strong>@ViewBag.VisitCount</strong>. Your last visit was on <strong>@ViewBag.LastVisit</strong>.</p>
+}
+
+<p class="center" style="font-style: italic; color: #b8770b;">Every hour you give counts.</p>
+
+<section id="idea">
+    <article>
+        <h1>The idea behind the platform</h1>
+        <p>Many people want to volunteer but don't know where to start, and many charities need volunteers but can't reach them. <strong>Athar</strong> brings both sides together: it lists opportunities, lets you sign up in one step, and counts your volunteering hours.</p>
+        <h2>Platform benefits</h2>
+        <div class="three-columns">
+            <h3>For the volunteer</h3>
+            <ul>
+                <li>Opportunities near their city</li>
+                <li>Quick sign-up with one click</li>
+                <li>A volunteering hours counter</li>
+            </ul>
+            <h3>For the charity</h3>
+            <ul>
+                <li>Reach more volunteers</li>
+                <li>Organize available seats</li>
+            </ul>
+            <h3>For the community</h3>
+            <ul>
+                <li>More services for those in need</li>
+                <li>A stronger culture of impact</li>
+            </ul>
+        </div>
+        <h2>How do you get started?</h2>
+        <ol>
+            <li>Create an account from the <a asp-controller="Account" asp-action="Signup">New account</a> page.</li>
+            <li>Choose an opportunity from the <a href="#opportunities">table</a>.</li>
+            <li>Click <mark>Sign me up</mark> and watch your hours grow.</li>
+        </ol>
+        <details>
+            <summary>Who can volunteer?</summary>
+            <p>Anyone who wants to give some of their time.</p>
+        </details>
+    </article>
+</section>
+
+<section id="opportunities">
+    <h2>Available opportunities</h2>
+    <p>
+        City:
+        <button class="btn light" onclick="showCity('All')">All</button>
+        <button class="btn light" onclick="showCity('Jeddah')">Jeddah</button>
+        <button class="btn light" onclick="showCity('Makkah')">Makkah</button>
+        <button class="btn light" onclick="showCity('Riyadh')">Riyadh</button>
+        <button class="btn light" onclick="showCity('Remote')">Remote</button>
+        <a class="btn" asp-controller="Opportunities" asp-action="SearchForm">Advanced search</a>
+    </p>
+    <p id="oppCount"></p>
+    <table>
+        <caption>Opportunities table (read from the database; seats update when you sign up)</caption>
+        <thead>
+            <tr><th>Opportunity</th><th>Organization</th><th>City</th><th>Date</th><th>Hours</th><th>Seats</th><th>Sign up</th></tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr class="opp-row">
+                    <td><a asp-controller="Opportunities" asp-action="Details" asp-route-id="@item.Id">@item.Title</a></td>
+                    <td>@item.Organization</td>
+                    <td class="opp-city">@item.City</td>
+                    <td>@item.Date.ToString("yyyy-MM-dd")</td>
+                    <td>@item.Hours</td>
+                    <td>@item.Seats</td>
+                    <td>
+                        @if (myIds.Contains(item.Id))
+                        {
+                            <span class="tag-ok">Signed up &#10003;</span>
+                        }
+                        else if (item.Seats <= 0)
+                        {
+                            <span class="tag-full">Full</span>
+                        }
+                        else
+                        {
+                            <form asp-controller="Opportunities" asp-action="Register" asp-route-id="@item.Id" method="post" class="inline-form">
+                                <button type="submit" class="btn">Sign me up</button>
+                            </form>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    <div class="card center">
+        <p>Your total volunteering hours</p>
+        @if (signedIn)
+        {
+            <p class="stat"><span id="hoursCount">@ViewBag.TotalHours</span> hours</p>
+        }
+        else
+        {
+            <p><a asp-controller="Account" asp-action="Login">Sign in</a> to sign up for opportunities and track your hours.</p>
+        }
+    </div>
+</section>
+
+<section id="gallery">
+    <h2>Athar moments</h2>
+    <figure class="gallery">
+        <div id="slideBox">
+            <img src="https://plus.unsplash.com/premium_photo-1681493792027-22c4c22d2067?auto=format&fit=crop&w=720&q=80" width="360" height="220" alt="Volunteering photo">
+            <p>A meal handed out with a smile makes a difference in a whole family's day.</p>
+        </div>
+        <figcaption>Use the buttons to browse the photos.</figcaption>
+    </figure>
+    <button class="btn light" onclick="previousSlide()">Previous</button>
+    <button class="btn" onclick="nextSlide()">Next</button>
+</section>
+
+<section id="ideas">
+    <h2>Suggest a volunteering idea</h2>
+    <div class="card">
+        <label for="ideaInput">Your idea</label>
+        <input type="text" id="ideaInput" size="40" placeholder="Example: a clothing donation drive" onfocus="focusField(this)" onblur="blurField(this)">
+        <button class="btn" onclick="addIdea()">Add idea</button>
+        <button class="btn light" onclick="clearIdeas()">Clear list</button>
+        <ul id="ideaList"></ul>
+    </div>
+</section>
+
+<section>
+    <h2>Display options</h2>
+    <button class="btn light" onclick="changeFont(10)">Bigger font</button>
+    <button class="btn light" onclick="changeFont(-10)">Smaller font</button>
+    <form asp-controller="Home" asp-action="SetTheme" method="post" class="inline-form">
+        <input type="hidden" name="returnUrl" value="@Url.Action("Index", "Home")" />
+        <button type="submit" name="theme" value="@(isDark ? "light" : "dark")" class="btn light">
+            @(isDark ? "Switch to light mode" : "Switch to dark mode")
+        </button>
+    </form>
+    <a class="btn" href="#top">Top of page</a>
+    <p class="hint">Your theme choice is saved in a cookie, so the site remembers it for 30 days.</p>
+</section>

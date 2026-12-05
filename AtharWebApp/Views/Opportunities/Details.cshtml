@@ -1,0 +1,44 @@
+@model AtharWebApp.Models.Opportunity
+@{
+    ViewData["Title"] = Model.Title;
+    bool signedIn = Context.Session.GetInt32("VolunteerId") != null;
+    bool alreadyRegistered = ViewBag.AlreadyRegistered == true;
+}
+
+<article class="card">
+    <h1>@Model.Title</h1>
+    <p>@Model.Description</p>
+    <table>
+        <tr><th>@Html.DisplayNameFor(model => model.Organization)</th><td>@Html.DisplayFor(model => model.Organization)</td></tr>
+        <tr><th>@Html.DisplayNameFor(model => model.City)</th><td>@Html.DisplayFor(model => model.City)</td></tr>
+        <tr><th>@Html.DisplayNameFor(model => model.Date)</th><td>@Html.DisplayFor(model => model.Date)</td></tr>
+        <tr><th>@Html.DisplayNameFor(model => model.Hours)</th><td>@Html.DisplayFor(model => model.Hours)</td></tr>
+        <tr><th>@Html.DisplayNameFor(model => model.Seats)</th><td>@Html.DisplayFor(model => model.Seats)</td></tr>
+        <tr><th>Volunteers signed up</th><td>@Model.Registrations.Count</td></tr>
+    </table>
+
+    <div>
+        @if (alreadyRegistered)
+        {
+            <span class="tag-ok">You are signed up &#10003;</span>
+        }
+        else if (Model.Seats > 0)
+        {
+            <form asp-action="Register" asp-route-id="@Model.Id" method="post" class="inline-form">
+                <button type="submit" class="btn">Sign me up</button>
+            </form>
+        }
+        else
+        {
+            <span class="tag-full">Full</span>
+        }
+    </div>
+</article>
+
+<p>
+    @if (signedIn)
+    {
+        <a asp-action="Edit" asp-route-id="@Model.Id">Edit</a><span> | </span>
+    }
+    <a asp-action="Index">Back to list</a>
+</p>

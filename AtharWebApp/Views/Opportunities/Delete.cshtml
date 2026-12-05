@@ -1,0 +1,21 @@
+@model AtharWebApp.Models.Opportunity
+@{
+    ViewData["Title"] = "Delete opportunity";
+}
+
+<section class="form-box card">
+    <h1>Delete opportunity</h1>
+    <p class="msg-error">Are you sure you want to delete this opportunity? Any sign-ups for it will be deleted too.</p>
+    <table>
+        <tr><th>@Html.DisplayNameFor(model => model.Title)</th><td>@Html.DisplayFor(model => model.Title)</td></tr>
+        <tr><th>@Html.DisplayNameFor(model => model.Organization)</th><td>@Html.DisplayFor(model => model.Organization)</td></tr>
+        <tr><th>@Html.DisplayNameFor(model => model.City)</th><td>@Html.DisplayFor(model => model.City)</td></tr>
+        <tr><th>@Html.DisplayNameFor(model => model.Date)</th><td>@Html.DisplayFor(model => model.Date)</td></tr>
+        <tr><th>@Html.DisplayNameFor(model => model.Seats)</th><td>@Html.DisplayFor(model => model.Seats)</td></tr>
+    </table>
+    <form asp-action="Delete" method="post">
+        <input type="hidden" asp-for="Id" />
+        <p><input type="submit" value="Delete" class="btn danger" />
+        <a class="btn light" asp-action="Index">Back to list</a></p>
+    </form>
+</section>

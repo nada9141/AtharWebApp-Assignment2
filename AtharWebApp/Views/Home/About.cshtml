@@ -1,0 +1,50 @@
+@{
+    ViewData["Title"] = "About";
+}
+
+<article>
+    <h1>About us</h1>
+    <section id="problem">
+        <h2>The problem we solve</h2>
+        <p>Charities struggle to reach volunteers, and people who want to volunteer struggle to learn which opportunities are available and when.</p>
+        <h2>The solution we offer</h2>
+        <p>Athar lists opportunities in a clear table, lets you sign up in one step, and shows the remaining seats and your hours.</p>
+    </section>
+    <section id="values">
+        <h2>Our values</h2>
+        <ol>
+            <li><strong>Clarity:</strong> every opportunity with its date, hours and seats.</li>
+            <li><strong>Simplicity:</strong> sign-up in as few steps as possible.</li>
+            <li><strong>Impact:</strong> we measure success by the hours contributed.</li>
+        </ol>
+    </section>
+    <section id="fields">
+        <h2>Volunteering fields</h2>
+        <table>
+            <caption>Fields, examples and skills</caption>
+            <thead>
+                <tr><th>Field</th><th>Example</th><th>Skill required</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>Education</td><td>Teaching reading to children</td><td>Patience and communication</td></tr>
+                <tr><td>Food</td><td>Distributing iftar meals</td><td>Teamwork</td></tr>
+                <tr><td>Environment</td><td>Cleaning the beach</td><td>Fitness and commitment</td></tr>
+                <tr><td>Technology</td><td>Supporting charity platforms</td><td>Computer skills</td></tr>
+            </tbody>
+        </table>
+    </section>
+    <section id="team">
+        <h2>The team</h2>
+        <table>
+            <caption>Group members</caption>
+            <thead>
+                <tr><th>Name</th><th>University ID</th><th>Role</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>Jana Alahmadi</td><td>2407000</td><td>HTML pages and CSS styling</td></tr>
+                <tr><td>Nada Alruwaithi</td><td>2412490</td><td>JavaScript programming</td></tr>
+            </tbody>
+        </table>
+    </section>
+    <p><a class="btn" asp-controller="Home" asp-action="Index" asp-fragment="opportunities">Browse opportunities</a></p>
+</article>

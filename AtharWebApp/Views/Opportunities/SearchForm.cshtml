@@ -1,0 +1,27 @@
+@{
+    ViewData["Title"] = "Search";
+    string[] cities = { "All", "Jeddah", "Makkah", "Riyadh", "Remote", "Other" };
+}
+
+<section class="form-box card">
+    <h1>Search for an opportunity</h1>
+    <form asp-action="ShowSearchFormResult" method="post">
+        <p><label for="SearchText">Word in the title, organization or description</label><br>
+        <input type="text" id="SearchText" name="SearchText" value="@ViewBag.LastSearch" size="40" placeholder="Example: beach" onfocus="focusField(this)" onblur="blurField(this)"></p>
+
+        <p><label for="City">City</label><br>
+        <select id="City" name="City">
+            @foreach (var city in cities)
+            {
+                <option value="@city">@city</option>
+            }
+        </select></p>
+
+        <p><input type="submit" value="Search" class="btn" />
+        <a class="btn light" asp-action="Index">Back to list</a></p>
+    </form>
+    @if (!string.IsNullOrEmpty(ViewBag.LastSearch as string))
+    {
+        <p class="hint">Your last search in this visit was "@ViewBag.LastSearch" (remembered in your session).</p>
+    }
+</section>

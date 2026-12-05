@@ -1,0 +1,57 @@
+@model SignupViewModel
+@{
+    ViewData["Title"] = "New account";
+    string[] cities = { "Jeddah", "Makkah", "Riyadh", "Other" };
+}
+
+<section class="form-box card">
+    <h1>Create a volunteer account</h1>
+    <form name="signupForm" asp-controller="Account" asp-action="Signup" method="post" onsubmit="return validateSignup()" onreset="resetMessage()">
+        <div asp-validation-summary="ModelOnly" class="field-error"></div>
+
+        <p><label asp-for="FullName"></label><br>
+        <input asp-for="FullName" size="35" maxlength="40" autofocus onfocus="focusField(this)" onblur="blurField(this)"><br>
+        <span asp-validation-for="FullName" class="field-error"></span></p>
+
+        <p><label asp-for="Email"></label><br>
+        <input asp-for="Email" size="35" placeholder="name@example.com" onfocus="focusField(this)" onblur="blurField(this)"><br>
+        <span asp-validation-for="Email" class="field-error"></span></p>
+
+        <p><label asp-for="Phone"></label><br>
+        <input asp-for="Phone" type="tel" size="35" placeholder="05xxxxxxxx" onfocus="focusField(this)" onblur="blurField(this)"><br>
+        <span asp-validation-for="Phone" class="field-error"></span></p>
+
+        <p><label asp-for="City"></label><br>
+        <select asp-for="City">
+            <option value="">-- Choose --</option>
+            @foreach (var city in cities)
+            {
+                <option value="@city">@city</option>
+            }
+        </select><br>
+        <span asp-validation-for="City" class="field-error"></span></p>
+
+        <p><label asp-for="Password"></label><br>
+        <input asp-for="Password" size="35" placeholder="At least 8 characters" onfocus="focusField(this)" onblur="blurField(this)"><br>
+        <span asp-validation-for="Password" class="field-error"></span></p>
+
+        <p><label asp-for="ConfirmPassword"></label><br>
+        <input asp-for="ConfirmPassword" size="35" onfocus="focusField(this)" onblur="blurField(this)"><br>
+        <span asp-validation-for="ConfirmPassword" class="field-error"></span></p>
+
+        <p>Preferred field:<br>
+        <input type="radio" id="f1" asp-for="Interest" value="Education"> <label for="f1">Education</label>
+        <input type="radio" id="f2" asp-for="Interest" value="Environment"> <label for="f2">Environment</label>
+        <input type="radio" id="f3" asp-for="Interest" value="Food"> <label for="f3">Food</label>
+        <input type="radio" id="f4" asp-for="Interest" value="Technology"> <label for="f4">Technology</label><br>
+        <span asp-validation-for="Interest" class="field-error"></span></p>
+
+        <p><input asp-for="AgreeTerms"> <label asp-for="AgreeTerms"></label><br>
+        <span asp-validation-for="AgreeTerms" class="field-error"></span></p>
+
+        <p><input type="submit" class="btn" value="Create account">
+        <input type="reset" class="btn light" value="Reset"></p>
+        <p>Already have an account? <a asp-controller="Account" asp-action="Login">Sign in</a></p>
+    </form>
+    <div id="result"></div>
+</section>

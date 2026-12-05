@@ -1,0 +1,74 @@
+body { font-family: Tahoma, Arial, sans-serif; background-color: #eaf5f3; background-image: radial-gradient(circle at 20% 15%, rgba(59, 179, 163, 0.28), transparent 45%), radial-gradient(circle at 85% 80%, rgba(242, 177, 52, 0.25), transparent 45%), linear-gradient(135deg, #e4f3f0, #f7fbfa 50%, #e1eef5); background-attachment: fixed; color: #1b2a35; margin: 0px; }
+main.container { background-color: rgba(255, 255, 255, 0.85); border-radius: 14px; padding: 10px 24px 24px; margin-top: 20px; box-shadow: 0px 4px 16px rgba(18, 38, 58, 0.15); }
+h1, h2, h3 { color: #0b6b62; }
+a { color: #0b6b62; }
+a:hover { color: #b8770b; }
+.container { width: 90%; margin: auto; }
+
+body.dark { background-color: #0f1b24; background-image: none; color: #e8f1ef; }
+body.dark main.container { background-color: rgba(15, 27, 36, 0.85); }
+body.dark th { background-color: #0b4f4a; }
+body.dark .light { background-color: #1b2a35; color: #e8f1ef; }
+body.dark h1, body.dark h2, body.dark h3, body.dark a { color: #7fd6c9; }
+
+/* Header and menu */
+.site-header { background-image: linear-gradient(to right, #12263a, #0b4f4a); border-bottom: 4px solid #f2b134; box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.3); padding: 8px 5%; }
+.brand { color: white; font-size: 150%; font-weight: bold; text-shadow: 2px 2px 4px black; }
+.site-header nav { display: inline; margin-left: 30px; }
+.site-header nav a { color: white; padding: 10px 14px; }
+.site-header nav a:hover { background-color: #0b4f4a; color: #f2b134; }
+.site-header nav a.active { background-color: #0b4f4a; color: #f2b134; }
+
+/* Banner */
+.banner-wrap { position: relative; width: 700px; margin: 20px auto; height: 220px; }
+.banner-wrap img { border-radius: 14px; object-fit: cover; }
+.badge { position: absolute; top: 12px; right: 12px; z-index: 2; background-color: #f2b134; color: #12263a; font-weight: bold; padding: 4px 14px; border: 2px solid white; border-radius: 20px; }
+
+/* Cards and text */
+.card { border: 1px solid #3bb3a3; border-left: 6px solid #3bb3a3; border-radius: 10px; padding: 10px 20px; margin: 10px 0px; box-shadow: 3px 3px 8px rgba(18, 38, 58, 0.25); }
+.center { text-align: center; }
+
+/* Buttons */
+.btn { background-color: #0b4f4a; color: white; border: 2px solid #0b4f4a; border-radius: 8px; padding: 6px 16px; margin: 3px; }
+.btn:hover { background-color: #f2b134; color: #12263a; border: 2px solid #f2b134; }
+.light { background-color: white; color: #0b4f4a; }
+
+/* Tables */
+table { width: 100%; border-collapse: collapse; }
+th, td { border: 1px solid #3bb3a3; padding: 8px; text-align: left; }
+th { background-color: #0b4f4a; color: white; }
+caption { text-align: left; font-weight: bold; padding: 6px; }
+
+/* Forms */
+.form-box { width: 520px; margin: 30px auto; }
+label { font-weight: bold; }
+input, select { padding: 6px; border: 2px solid #3bb3a3; border-radius: 6px; }
+input:focus { border: 2px solid #f2b134; }
+.msg-ok { background-color: #e3f6ec; color: #0d5c37; border: 1px solid #1e8e5a; padding: 10px; border-radius: 8px; }
+
+/* Gallery and footer */
+.gallery img { object-fit: cover; border: 3px solid #f2b134; border-radius: 12px; box-shadow: 0px 6px 14px rgba(0, 0, 0, 0.35); }
+.site-footer { background-color: #12263a; color: #cfe7e3; text-align: center; padding: 14px; margin-top: 40px; border-top: 4px solid #f2b134; }
+.site-footer a { color: #f2b134; }
+
+/* ASP.NET additions: forms, messages and tags */
+.inline-form { display: inline; margin: 0px; }
+.nav-button { background: none; border: none; color: white; padding: 10px 14px; font: inherit; cursor: pointer; }
+.nav-button:hover { background-color: #0b4f4a; color: #f2b134; }
+.hello { color: #f2b134; margin-left: 10px; font-style: italic; }
+.msg-error { background-color: #fdecea; color: #8a1c13; border: 1px solid #d0473b; padding: 10px; border-radius: 8px; }
+.field-error { color: #b3261e; font-size: 90%; }
+.field-error ul { margin: 4px 0px; }
+.tag-ok { color: #0d5c37; font-weight: bold; }
+.tag-full { color: #8a1c13; font-weight: bold; }
+.hint { color: #5a6b75; font-size: 90%; }
+.danger { background-color: #b3261e; border-color: #b3261e; }
+textarea { padding: 6px; border: 2px solid #3bb3a3; border-radius: 6px; font-family: inherit; }
+.form-box input[type=checkbox], .form-box input[type=radio] { padding: 0px; }
+
+/* Printing */
+@media print {
+  body { font-family: Georgia, Times, serif; background-color: white; color: black; }
+  .site-header { display: none; }
+  .btn { display: none; }
+}

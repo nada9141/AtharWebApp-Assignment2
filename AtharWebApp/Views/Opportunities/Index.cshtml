@@ -1,0 +1,77 @@
+@model IEnumerable<AtharWebApp.Models.Opportunity>
+@{
+    ViewData["Title"] = "Opportunities";
+    bool signedIn = Context.Session.GetInt32("VolunteerId") != null;
+    string? searchText = ViewBag.SearchText as string;
+    bool isSearch = searchText != null;
+}
+
+@if (isSearch)
+{
+    <h1>Search results</h1>
+    <p class="card">
+        Found <strong>@Model.Count()</strong> opportunities
+        @if (searchText != "")
+        {
+            <span>for "<strong>@searchText</strong>"</span>
+        }
+        in <strong>@ViewBag.SearchCity</strong>.
+        <a asp-action="SearchForm">New search</a> | <a asp-action="Index">Show all</a>
+    </p>
+}
+else
+{
+    <h1>All opportunities</h1>
+}
+
+<p>
+    <a class="btn" asp-action="Create">+ Add a new opportunity</a>
+    <a class="btn light" asp-action="SearchForm">Search</a>
+</p>
+
+@if (!Model.Any())
+{
+    <p>No opportunities match your search.</p>
+}
+else
+{
+    <table>
+        <thead>
+            <tr>
+                <th>@Html.DisplayNameFor(model => model.Title)</th>
+                <th>@Html.DisplayNameFor(model => model.Organization)</th>
+                <th>@Html.DisplayNameFor(model => model.City)</th>
+                <th>@Html.DisplayNameFor(model => model.Date)</th>
+                <th>@Html.DisplayNameFor(model => model.Hours)</th>
+                <th>@Html.DisplayNameFor(model => model.Seats)</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@Html.DisplayFor(modelItem => item.Title)</td>
+                    <td>@Html.DisplayFor(modelItem => item.Organization)</td>
+                    <td>@Html.DisplayFor(modelItem => item.City)</td>
+                    <td>@Html.DisplayFor(modelItem => item.Date)</td>
+                    <td>@Html.DisplayFor(modelItem => item.Hours)</td>
+                    <td>@Html.DisplayFor(modelItem => item.Seats)</td>
+                    <td>
+                        <a asp-action="Details" asp-route-id="@item.Id">Details</a>
+                        @if (signedIn)
+                        {
+                            <span> | </span><a asp-action="Edit" asp-route-id="@item.Id">Edit</a>
+                            <span> | </span><a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+@if (!signedIn)
+{
+    <p class="hint">Sign in to add, edit or delete opportunities.</p>
+}

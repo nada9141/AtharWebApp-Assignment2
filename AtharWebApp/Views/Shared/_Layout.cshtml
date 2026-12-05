@@ -1,0 +1,79 @@
+@{
+    // Session: is a volunteer signed in?
+    string? fullName = Context.Session.GetString("FullName");
+    bool signedIn = fullName != null;
+
+    // Cookie: the theme the visitor chose last time
+    string themeClass = Context.Request.Cookies["Theme"] == "dark" ? "dark" : "";
+
+    string currentController = ViewContext.RouteData.Values["controller"]?.ToString() ?? "";
+    string currentAction = ViewContext.RouteData.Values["action"]?.ToString() ?? "";
+
+    string Active(string controller, string action)
+    {
+        return (currentController == controller && currentAction == action) ? "active" : "";
+    }
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] | Athar</title>
+    <link rel="stylesheet" href="~/css/style.css" asp-append-version="true" />
+    <script src="~/js/main.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Head", required: false)
+</head>
+<body id="top" class="@themeClass" onload="@ViewData["BodyOnLoad"]">
+    <header class="site-header">
+        <a class="brand" asp-controller="Home" asp-action="Index">Athar</a>
+        <nav>
+            <a class="@Active("Home", "Index")" asp-controller="Home" asp-action="Index">Home</a>
+            <a class="@Active("Home", "About")" asp-controller="Home" asp-action="About">About us</a>
+            <a class="@Active("Opportunities", "Index")" asp-controller="Opportunities" asp-action="Index">Opportunities</a>
+            <a class="@Active("Opportunities", "SearchForm")" asp-controller="Opportunities" asp-action="SearchForm">Search</a>
+            @if (signedIn)
+            {
+                <a class="@Active("Account", "Profile")" asp-controller="Account" asp-action="Profile">My profile</a>
+                <form class="inline-form" asp-controller="Account" asp-action="Logout" method="post">
+                    <button type="submit" class="nav-button">Sign out</button>
+                </form>
+                <span class="hello">Hello, @fullName</span>
+            }
+            else
+            {
+                <a class="@Active("Account", "Login")" asp-controller="Account" asp-action="Login">Sign in</a>
+                <a class="@Active("Account", "Signup")" asp-controller="Account" asp-action="Signup">New account</a>
+            }
+        </nav>
+    </header>
+
+    <main class="container">
+        <div class="banner-wrap">
+            <span class="badge">Volunteer today</span>
+            <img src="https://plus.unsplash.com/premium_photo-1663076505854-f6575b64df0c?auto=format&fit=crop&w=1400&q=80" width="700" height="220" alt="Athar logo" usemap="#bannermap">
+            <map name="bannermap">
+                <area shape="rect" coords="0,0,700,220" href="@Url.Action("About", "Home")" alt="About us">
+            </map>
+        </div>
+
+        @if (TempData["Message"] != null)
+        {
+            <p class="msg-ok">@TempData["Message"]</p>
+        }
+        @if (TempData["Error"] != null)
+        {
+            <p class="msg-error">@TempData["Error"]</p>
+        }
+
+        @RenderBody()
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 Athar Platform - CPIS-358 course project | King Abdulaziz University</p>
+        <p><a href="#top">Back to top</a></p>
+    </footer>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

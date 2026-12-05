@@ -1,0 +1,14 @@
+@model AtharWebApp.Models.Opportunity
+@{
+    ViewData["Title"] = "Edit opportunity";
+}
+
+<section class="form-box card">
+    <h1>Edit opportunity</h1>
+    <form asp-action="Edit" method="post">
+        <input type="hidden" asp-for="Id" />
+        <partial name="_OpportunityFields" model="Model" />
+        <p><input type="submit" value="Save" class="btn" />
+        <a class="btn light" asp-action="Index">Back to list</a></p>
+    </form>
+</section>

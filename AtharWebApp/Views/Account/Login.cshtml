@@ -1,0 +1,27 @@
+@model LoginViewModel
+@{
+    ViewData["Title"] = "Sign in";
+}
+
+<section class="form-box card">
+    <h1>Sign in</h1>
+    <form name="loginForm" asp-controller="Account" asp-action="Login" method="post" onsubmit="return validateLogin()" onreset="resetMessage()">
+        <div asp-validation-summary="ModelOnly" class="field-error"></div>
+        <input type="hidden" asp-for="ReturnUrl" />
+
+        <p><label asp-for="Email"></label><br>
+        <input asp-for="Email" size="35" placeholder="name@example.com" autofocus onfocus="focusField(this)" onblur="blurField(this)"><br>
+        <span asp-validation-for="Email" class="field-error"></span></p>
+
+        <p><label asp-for="Password"></label><br>
+        <input asp-for="Password" size="35" onfocus="focusField(this)" onblur="blurField(this)"><br>
+        <span asp-validation-for="Password" class="field-error"></span></p>
+
+        <p><input asp-for="RememberMe"> <label asp-for="RememberMe"></label></p>
+
+        <p><input type="submit" class="btn" value="Sign in">
+        <input type="reset" class="btn light" value="Reset"></p>
+        <p>Don't have an account? <a asp-controller="Account" asp-action="Signup">Create a new account</a></p>
+    </form>
+    <div id="result"></div>
+</section>

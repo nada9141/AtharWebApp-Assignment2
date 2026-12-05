@@ -1,0 +1,143 @@
+@model Volunteer
+@{
+    ViewData["Title"] = "My profile";
+    string[] cities = { "Jeddah", "Makkah", "Riyadh", "Other" };
+    string[] fields = { "Education", "Environment", "Food", "Technology" };
+    var cookies = Context.Request.Cookies; // the cookies the browser sent with this request
+    int totalHours = 0;
+    foreach (var r in Model.Registrations)
+    {
+        if (r.Opportunity != null)
+        {
+            totalHours += r.Opportunity.Hours;
+        }
+    }
+}
+
+<h1>My profile</h1>
+
+<div class="card">
+    <h2>@Model.FullName</h2>
+    <ul>
+        <li><strong>Email:</strong> @Model.Email</li>
+        <li><strong>Mobile:</strong> @Model.Phone</li>
+        <li><strong>City:</strong> @Model.City</li>
+        <li><strong>Preferred field:</strong> @(Model.Interest ?? "Not chosen")</li>
+        <li><strong>Member since:</strong> @Model.CreatedAt.ToString("yyyy-MM-dd")</li>
+    </ul>
+    <p class="stat-line">Total volunteering hours: <strong>@totalHours</strong></p>
+</div>
+
+<section id="my-opportunities">
+    <h2>My opportunities</h2>
+    @if (Model.Registrations.Count == 0)
+    {
+        <p>You have not signed up for any opportunity yet. <a asp-controller="Home" asp-action="Index" asp-fragment="opportunities">Browse opportunities</a></p>
+    }
+    else
+    {
+        <table>
+            <caption>Opportunities you signed up for</caption>
+            <thead>
+                <tr><th>Opportunity</th><th>City</th><th>Date</th><th>Hours</th><th>Signed up on</th><th></th></tr>
+            </thead>
+            <tbody>
+                @foreach (var r in Model.Registrations.OrderBy(x => x.Opportunity?.Date))
+                {
+                    <tr>
+                        <td>@r.Opportunity?.Title</td>
+                        <td>@r.Opportunity?.City</td>
+                        <td>@r.Opportunity?.Date.ToString("yyyy-MM-dd")</td>
+                        <td>@r.Opportunity?.Hours</td>
+                        <td>@r.RegisteredAt.ToString("yyyy-MM-dd HH:mm")</td>
+                        <td>
+                            <form asp-controller="Opportunities" asp-action="CancelRegistration" asp-route-id="@r.OpportunityId" method="post" class="inline-form">
+                                <button type="submit" class="btn light">Cancel</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</section>
+
+<section id="update">
+    <h2>Update my details</h2>
+    <form asp-controller="Account" asp-action="UpdateProfile" method="post" class="card">
+        <p><label for="FullName">Full name</label><br>
+        <input type="text" id="FullName" name="FullName" value="@Model.FullName" size="35" maxlength="40" required></p>
+
+        <p><label for="Phone">Mobile number</label><br>
+        <input type="tel" id="Phone" name="Phone" value="@Model.Phone" size="35" pattern="05[0-9]{8}" required></p>
+
+        <p><label for="City">City</label><br>
+        <select id="City" name="City">
+            @foreach (var city in cities)
+            {
+                if (city == Model.City)
+                {
+                    <option value="@city" selected>@city</option>
+                }
+                else
+                {
+                    <option value="@city">@city</option>
+                }
+            }
+        </select></p>
+
+        <p><label for="Interest">Preferred field</label><br>
+        <select id="Interest" name="Interest">
+            @foreach (var field in fields)
+            {
+                if (field == Model.Interest)
+                {
+                    <option value="@field" selected>@field</option>
+                }
+                else
+                {
+                    <option value="@field">@field</option>
+                }
+            }
+        </select></p>
+
+        <p><input type="submit" class="btn" value="Save changes"></p>
+    </form>
+</section>
+
+<section id="cookies-session">
+    <h2>Saved data</h2>
+    <div class="card">
+        <h3>Cookie values</h3>
+        <ul>
+            @foreach (var c in cookies)
+            {
+                if (c.Key.StartsWith(".AspNetCore") || c.Key.StartsWith(".Athar"))
+                {
+                    <li>@c.Key : (protected value)</li>
+                }
+                else
+                {
+                    <li>@c.Key : @c.Value</li>
+                }
+            }
+        </ul>
+    </div>
+    <div class="card">
+        <h3>Session values</h3>
+        <ul>
+            <li>Volunteer ID: @ViewBag.SessionVolunteerId</li>
+            <li>Full name: @ViewBag.SessionFullName</li>
+            <li>Email: @ViewBag.SessionEmail</li>
+            <li>Signed in at: @ViewBag.SessionLoginTime</li>
+            <li>Last search: @(ViewBag.SessionLastSearch ?? "(none yet)")</li>
+        </ul>
+    </div>
+</section>
+
+<section id="danger">
+    <h2>Delete my account</h2>
+    <form asp-controller="Account" asp-action="DeleteAccount" method="post" onsubmit="return confirm('Are you sure? Your account and sign-ups will be deleted.')">
+        <button type="submit" class="btn danger">Delete my account</button>
+    </form>
+</section>
